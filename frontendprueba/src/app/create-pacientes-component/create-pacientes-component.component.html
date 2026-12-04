@@ -1,0 +1,27 @@
+<form [formGroup]="myform">
+    <p>
+    <mat-form-field appearance="fill">
+        <mat-label>Documento</mat-label>
+        <input matInput  placeholder="Documento" formControlName="documento">
+        <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      </p>
+      <p>
+      <mat-form-field appearance="fill">
+        <mat-label>Nombre</mat-label>
+        <input matInput placeholder="Nombre" formControlName="nombre">
+        <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+      </p>
+      <p>
+      <mat-form-field appearance="fill">
+        <mat-label>Estado</mat-label>
+        <input matInput placeholder="estado" formControlName="estado">
+        <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+        <mat-hint>Hint</mat-hint>
+      </mat-form-field>
+    </p>
+    <button type="button" class="btn btn-success" (click)="guardarpaciente()">Guardar</button>
+</form>
