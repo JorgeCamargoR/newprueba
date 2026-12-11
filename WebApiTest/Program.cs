@@ -1,3 +1,5 @@
+using MySqlConnector;
+using WebApiTest.Data;
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
@@ -13,7 +15,14 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+// Fuente de conexiones MySQL (singleton, con pool). La cadena viene de user-secrets.
+var cadenaConexion = builder.Configuration.GetConnectionString("default")
+    ?? throw new InvalidOperationException("Falta la cadena de conexión 'default'.");
+builder.Services.AddSingleton(new MySqlDataSource(cadenaConexion));
 
+// Capa de acceso a datos
+builder.Services.AddScoped<IPacienteRepository, PacienteRepository>();
+builder.Services.AddScoped<ICatalogoRepository, CatalogoRepository>();
 
 var app = builder.Build();
 
