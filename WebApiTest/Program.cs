@@ -1,4 +1,4 @@
-using MySql.Data.MySqlClient;
+//using MySql.Data.MySqlClient;
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
@@ -14,6 +14,7 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
+/*
 var connectionString = builder.Configuration.GetConnectionString("default");
 
 try{
@@ -27,6 +28,7 @@ catch(Exception ex)
 {
     Console.WriteLine(ex.Message);
 }
+*/
 
 var app = builder.Build();
 

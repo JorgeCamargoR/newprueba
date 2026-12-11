@@ -33,15 +33,15 @@ public class PacienteController : ControllerBase
             await using var comando = new MySqlCommand(sql, conexion);
             await using var lector = await comando.ExecuteReaderAsync();
 
-while (await lector.ReadAsync())
-{
-    pacientes.Add(new Paciente
-    {
-        id                 = Convert.ToInt32(lector["id"]),
-        documento     = Convert.ToString(lector["documento"]) ?? "",
-        nombre   = Convert.ToString(lector["nombre"]) ?? "",
-    });
-}
+        while (await lector.ReadAsync())
+        {
+            pacientes.Add(new Paciente
+            {
+                id                 = Convert.ToInt32(lector["id"]),
+                documento     = Convert.ToString(lector["documento"]) ?? "",
+                nombre   = Convert.ToString(lector["nombre"]) ?? "",
+            });
+        }
             return Ok(pacientes);
         }
         catch (MySqlException ex)
