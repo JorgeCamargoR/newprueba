@@ -1,5 +1,6 @@
 using MySqlConnector;
 using WebApiTest.Data;
+using WebApiTest.Services;;
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
@@ -23,6 +24,10 @@ builder.Services.AddSingleton(new MySqlDataSource(cadenaConexion));
 // Capa de acceso a datos
 builder.Services.AddScoped<IPacienteRepository, PacienteRepository>();
 builder.Services.AddScoped<ICatalogoRepository, CatalogoRepository>();
+
+// Capa de negocio
+builder.Services.AddScoped<IPacienteService, PacienteService>();
+builder.Services.AddScoped<ICatalogoService, CatalogoService>();
 
 var app = builder.Build();
 
